@@ -82,4 +82,38 @@ class AppLinksTests(unittest.TestCase):
             self.assertEqual(tools.choose_app_file(),{'path':str(app),'cancelled':False})
             opened.assert_not_called()
 
+    def test_shortcuts_can_expand_remove_and_replace_a_builtin(self):
+        config=tools.defaults()
+        config['links']=[{'label':str(i),'target':'https://example.com'} for i in range(8)]
+        config['apps']['pos'].update(label='Work page',target='https://example.com',browserProfile='Profile 12')
+        tools.save_config(self.root,config)
+        saved=tools.read_config(self.root)
+        self.assertEqual(len(saved['links']),8)
+        with patch.object(tools,'open_target') as opened:
+            tools.handle_post('/local-api/tools/open',{'kind':'pos'},self.root)
+            opened.assert_called_once_with('https://example.com','Profile 12')
+        saved['links'].pop(3);tools.save_config(self.root,saved)
+        self.assertEqual(len(tools.read_config(self.root)['links']),7)
+
+    def test_profile_url_launch_uses_exact_chrome_profile_without_a_shell(self):
+        chrome=self.make_app('Chrome/chrome.exe')
+        with patch.object(tools,'chrome_app',return_value=chrome),patch.object(tools,'chrome_profiles',return_value=[{'id':'Profile 12','label':'Work'}]),patch.object(tools.subprocess,'Popen') as opened,patch.object(tools,'launch') as default:
+            tools.open_target('https://www.google.com/','Profile 12')
+            opened.assert_called_once_with([str(chrome),'--profile-directory=Profile 12','https://www.google.com/'],close_fds=True)
+            default.assert_not_called()
+
+    def test_missing_profile_never_falls_back_to_a_different_account(self):
+        with patch.object(tools,'chrome_profiles',return_value=[]),patch.object(tools.subprocess,'Popen') as opened,patch.object(tools,'launch') as default:
+            with self.assertRaises(ValueError):tools.open_target('https://www.google.com/','Profile 12')
+            opened.assert_not_called();default.assert_not_called()
+        for bad in ('../Default','--incognito','Profile 1 --user-data-dir=x','Default\n--other'):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):tools.profile_id(bad)
+
+    def test_profile_listing_exposes_only_display_metadata(self):
+        state=self.root/'Local/Google/Chrome/User Data/Local State';state.parent.mkdir(parents=True)
+        state.write_text(json.dumps({'other':'not returned','profile':{'info_cache':{'Profile 12':{'name':'Work','private':'not returned'}}}}),encoding='utf-8')
+        self.assertEqual(tools.chrome_profiles(),[{'id':'Profile 12','label':'Work'}])
+        self.assertEqual(tools.target_icon('https://www.google.com/'),'/google-shortcut.ico')
+        self.assertEqual(tools.target_icon('https://example.com/'),'/icons/language.svg')
+
 if __name__=='__main__':unittest.main()

@@ -77,3 +77,16 @@ Setup programs are built with Inno Setup 7.1.1 by Jordan Russell and contributor
 ## Public web version
 
 The public calendar runs in your browser and stores notes in that browser. Use the blue **Download the Windows app** link for POS/VPN launchers and Windows/network folders. Browser notes and installed-app notes are separate; Export backup and Restore backup can move a copy. The public site does not enable coworker sync.
+
+
+## Repeating tasks, weekly list and editable shortcuts
+
+Use the Repeat icon for recurring work. Generated tasks appear when the calendar is open; no background scheduler runs. My Tasks offers Today, Tomorrow and This week. Use the shortcut menu to rename, replace, hide or remove buttons and add your own apps, websites or folders. App paths and optional Chrome profile choices stay on your PC.
+
+## Shipments and the Excel test copy
+
+The truck icon opens monthly SA (Asia), SE (Europe) and SU (Americas) records. Assign your invoice sequence, company, shipment date and carrier. Red means one or more steps remain; all four completion checks turn the entry black. Each month has separate records.
+
+Excel updates require the installed Windows edition and Microsoft Excel. Choose an existing legacy `.xls` workbook to create a local copy. The original is only read and copied, never opened for writing. Close the test copy in Excel, click **Review Excel update**, review additions/edits/cleared rows, and click **Update test copy**. Wait for **Test copy verified**, then open the copy. Backups are saved before changes. Only rows previously written by Sunny can be cleared; unrelated, conflicting or formula rows are not overwritten. Existing matching monthly tabs and numbered rows are required. Deleting all local shipments still allows clearing previously written rows.
+
+This is one-way updating of a local test copy, not live shared-workbook or coworker calendar synchronization. Changes made later to the source workbook do not automatically enter the test copy. If a network source is unavailable, copying it fails; an existing local test copy continues to work. Keep backups and avoid manual edits to app-managed Excel rows. Workbook paths, copied company choices and files are excluded from public releases.

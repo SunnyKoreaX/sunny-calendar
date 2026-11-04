@@ -1,5 +1,16 @@
 # Change history
 
+## 0.4.0 — 2026-11-04
+
+- Repeating tasks with daily, weekly, monthly and yearly choices, date ranges, stop/resume, and edits synchronized to linked calendar tasks.
+- Editable per-computer app and website shortcuts, installed app icons, and optional Chrome profile selection.
+- Today, Tomorrow and This week task lists, with matching card shades and red/black completion status.
+- Monthly shipment panel with SA, SE and SU sections, manually assigned invoice numbers, company/date/carrier fields and four completion checks.
+- Windows Excel local test-copy updates: review additions, changes and deleted rows; create backups, block conflicting rows and verify saved values. No writes to the original network workbook. Microsoft Excel and matching monthly tabs are required.
+- Shipment review follows red/black completion colors and includes English/Korean update instructions.
+- Public downloads contain fictional samples only. Notes, network paths, app choices and workbook copies stay on each computer. Coworker calendar sync is not connected.
+
+
 ## 0.3.2 — 2026-10-30
 
 - Both top paper corners flip upward to the next month; bottom corners flip downward to the previous month. Added subtle English/Korean labels.

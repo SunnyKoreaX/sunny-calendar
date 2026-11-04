@@ -170,3 +170,13 @@
 /* Display unfinished red tasks in standard bold without rewriting saved text. */
 .task-status-text.task-red-pending,.task-status-text.task-red-pending *{font-weight:700!important}
 .sidebar-task.task-red-pending .sidebar-task-open>strong,.sidebar-task.task-red-pending .sidebar-task-open>span:not(.sidebar-team-label){font-weight:700}
+
+/* My Tasks: current calendar week, all task layers and completion colors. */
+.task-date-shortcuts{flex-wrap:wrap}.task-date-shortcuts button[aria-pressed=true]{background:#e8f0fe;border-color:#8bb6f7;color:#1967d2}.task-week-range{font-size:11px;color:#60738f;margin:0 0 12px}.sidebar-task-day h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:10px 2px 6px;border-bottom:1px solid #dce5f1;position:sticky;top:0;z-index:1;background:#fff}.sidebar-task-day h3 button{font-size:12px;font-weight:600;text-align:left;padding:0;color:#415776}.sidebar-task-day h3 small{font-size:10px;font-weight:400;color:#718096}.tasks-sidebar .sidebar-task .task-check{color:var(--task-text-color)!important}.week-task-view .sidebar-task-open>span:not(.sidebar-team-label){display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+
+/* Match each My Tasks row to the calendar card's pastel layer color. */
+.tasks-sidebar .sidebar-task{background:#fff8dd;border:1px solid #eee5c8;border-left:3px solid #d3b13b;border-radius:7px;margin:8px 0;padding:10px 6px}
+.tasks-sidebar .sidebar-task.task-2{background:#edf4ff;border-color:#d7e4f8;border-left-color:#78a3d9}
+.tasks-sidebar .sidebar-task.task-3{background:#f0f6ed;border-color:#dce8d5;border-left-color:#8caf78}
+.tasks-sidebar .sidebar-task.task-4{background:#f6efff;border-color:#e5d9f5;border-left-color:#af94cf}
+.tasks-sidebar .sidebar-task.team-task-card{border-left-color:#137333}
