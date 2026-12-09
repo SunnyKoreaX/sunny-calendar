@@ -1,7 +1,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import importlib.util
 
@@ -56,3 +56,28 @@ class ShippedReminderTest(unittest.TestCase):
                 self.assertEqual(orderlist.handle(data, 'refresh')['reminders'], moved)
             with patch.object(orderlist, 'read_workbook', return_value=([later], 0)):
                 self.assertEqual(orderlist.handle(data, 'refresh')['reminders'], [later])
+
+
+class OpenLinkedWorkbookTest(unittest.TestCase):
+    def test_opens_only_the_saved_workbook_and_leaves_settings_unchanged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            workbook = data / 'Present workbook.xlsx'
+            workbook.touch()
+            settings = data / 'orderlist.json'
+            orderlist.save_state(data, {**orderlist.DEFAULT, 'path': str(workbook), 'daily': True})
+            original = settings.read_bytes()
+            open_file = Mock()
+            result = orderlist.open_orderlist(data, open_file)
+            self.assertEqual(result, {'opened': True})
+            open_file.assert_called_once_with(workbook)
+            self.assertEqual(settings.read_bytes(), original)
+
+    def test_missing_file_is_reported_without_launching_excel(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            orderlist.save_state(data, {**orderlist.DEFAULT, 'path': str(data/'Missing.xlsx')})
+            open_file = Mock()
+            with self.assertRaisesRegex(ValueError, 'could not be found'):
+                orderlist.open_orderlist(data, open_file)
+            open_file.assert_not_called()

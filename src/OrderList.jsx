@@ -18,6 +18,7 @@ export function useOrderList() {
   const [state, setState] = useState(null);
   const [busy, setBusy] = useState(false);
   const [detailError, setDetailError] = useState('');
+  const [openError, setOpenError] = useState('');
   useEffect(() => {
     let mounted = true;
     request().then(async saved => {
@@ -34,17 +35,21 @@ export function useOrderList() {
   async function action(name, payload = {}) {
     setBusy(true);
     setDetailError('');
+    if (name === 'open' || name === 'choose') setOpenError('');
     try {
       if (name === 'choose') {
         const chosen = await request('choose', {});
         if (chosen.cancelled) return;
         setState(await request('link', {path:chosen.path}));
+      } else if (name === 'open') {
+        await request('open', {});
       } else {
         setState(await request(name, payload));
       }
       return true;
     } catch (error) {
-      if (name === 'shipped') setDetailError('Could not save the Shipped mark. Try again.');
+      if (name === 'open') setOpenError(error.message === 'The linked OrderList could not be found.' ? error.message : 'Could not open the linked OrderList in Excel.');
+      else if (name === 'shipped') setDetailError('Could not save the Shipped mark. Try again.');
       else if (name === 'change-etd') setDetailError(error.message === 'Could not open OrderList settings.' ? 'Could not save the ETD change. Try again.' : error.message);
       else setState(previous => ({...previous,error:'Could not refresh the OrderList.'}));
       return false;
@@ -63,14 +68,19 @@ export function useOrderList() {
     }
     return dates;
   }, [reminders]);
-  return {state, busy, action, byDate, detailError, clearDetailError:()=>setDetailError('')};
+  return {state, busy, action, byDate, detailError, openError, clearDetailError:()=>setDetailError('')};
 }
 
-export function OrderListBadge({state,onOpen,today}) {
+export function OrderListBadge({orderList,onOpen,today}) {
   const {t} = useI18n();
+  const {state,busy,action} = orderList;
   if (!state?.file) return null;
   const label = state.error ? 'OrderList · Check file' : state.lastSuccess.startsWith(today) ? 'OrderList ✓ Updated today' : 'OrderList';
-  return <button type="button" className="orderlist-badge" onClick={onOpen}>{t(label)}</button>;
+  return <>
+    <button type="button" className="orderlist-badge orderlist-status" onClick={onOpen}>{t(label)}</button>
+    <button type="button" className="orderlist-badge orderlist-quick-open" title={state.file} disabled={busy}
+      onClick={async()=>{if (!await action('open')) onOpen();}}>{t('Open OrderList')}</button>
+  </>;
 }
 
 function OrderListDialog({title,onClose,children}) {
@@ -85,14 +95,18 @@ function OrderListDialog({title,onClose,children}) {
 
 export function OrderListSettings({orderList,onClose}) {
   const {t,language} = useI18n();
-  const {state,busy,action} = orderList;
+  const {state,busy,action,openError} = orderList;
   const last = state.lastSuccess && new Intl.DateTimeFormat(language==='ko'?'ko-KR':'en-US',{
     dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'
   }).format(new Date(state.lastSuccess));
   const invalidBalance = state.error.match(/^Check the remaining quantity in column U, row (\d+)\.$/);
   return <OrderListDialog title={t('OrderList')} onClose={onClose}>
     <p>{t('Choose a saved Excel workbook. Sunny Calendar reads it without editing it.')}</p>
-    <button type="button" className="outline-button" onClick={()=>action('choose')} disabled={busy}>{t('Choose OrderList')}</button>
+    <div className="orderlist-file-actions">
+      <button type="button" className="outline-button" onClick={()=>action('choose')} disabled={busy}>{t('Choose OrderList')}</button>
+      {state.file&&<button type="button" className="outline-button" onClick={()=>action('open')} disabled={busy}>{t('Open OrderList')}</button>}
+    </div>
+    {openError&&<p role="alert" className="orderlist-error">{t(openError)}</p>}
     {state.file&&<>
       <strong className="orderlist-filename">{state.file}</strong>
       <label className="orderlist-switch"><input type="checkbox" checked={state.daily} disabled={busy}

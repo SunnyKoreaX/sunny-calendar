@@ -268,6 +268,21 @@ def refresh(state):
     return state
 
 
+def open_orderlist(data, launch):
+    with LOCK:
+        saved_path = read_state(data)['path']
+    if not saved_path:
+        raise ValueError('Choose an OrderList first.')
+    target = Path(saved_path)
+    if not target.is_absolute() or target.suffix.lower() != '.xlsx' or not target.is_file():
+        raise ValueError('The linked OrderList could not be found.')
+    try:
+        launch(target)
+    except OSError:
+        raise ValueError('Could not open the linked OrderList in Excel.') from None
+    return {'opened': True}
+
+
 def handle(data, action, payload=None):
     with LOCK:
         state = read_state(data)

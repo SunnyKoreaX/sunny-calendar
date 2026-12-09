@@ -61,7 +61,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
     def do_POST(self):
         if not self.valid_host():return
-        if self.path!='/local-api/documents' and self.path not in {'/local-api/orderlist/choose','/local-api/orderlist/link','/local-api/orderlist/settings','/local-api/orderlist/shipped','/local-api/orderlist/change-etd','/local-api/orderlist/startup','/local-api/orderlist/refresh','/local-api/shipments/prepare','/local-api/shipments/preview','/local-api/shipments/apply','/local-api/shipments/open','/local-api/tools/config','/local-api/tools/choose-app','/local-api/tools/search','/local-api/tools/open','/local-api/updates/check','/local-api/updates/open','/local-api/updates/prepare','/local-api/updates/launch','/local-api/updates/shutdown'}:self.send_error(404);return
+        if self.path!='/local-api/documents' and self.path not in {'/local-api/orderlist/choose','/local-api/orderlist/link','/local-api/orderlist/open','/local-api/orderlist/settings','/local-api/orderlist/shipped','/local-api/orderlist/change-etd','/local-api/orderlist/startup','/local-api/orderlist/refresh','/local-api/shipments/prepare','/local-api/shipments/preview','/local-api/shipments/apply','/local-api/shipments/open','/local-api/tools/config','/local-api/tools/choose-app','/local-api/tools/search','/local-api/tools/open','/local-api/updates/check','/local-api/updates/open','/local-api/updates/prepare','/local-api/updates/launch','/local-api/updates/shutdown'}:self.send_error(404);return
         origin=self.headers.get('Origin','')
         if origin not in {f'http://{h}' for h in ALLOWED} or not self.headers.get('Content-Type','').startswith('application/json'):
             self.send_error(403);return
@@ -76,6 +76,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if action=='choose':
                     path=DESKTOP_TOOLS.pick_windows_file('Excel workbook (*.xlsx)\0*.xlsx\0\0','Choose OrderList / 주문 목록 선택','xlsx')
                     self.reply({'path':path,'cancelled':not bool(path)});return
+                if action=='open':
+                    self.reply(orderlist.open_orderlist(DATA,DESKTOP_TOOLS.open_excel_workbook));return
                 self.reply(orderlist.handle(DATA,action,payload));return
             if self.path.startswith('/local-api/updates/'):
                 if n>1024:raise ValueError('Invalid update request')

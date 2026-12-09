@@ -174,6 +174,15 @@ def registry_app_paths(names):
                 except (OSError,ValueError,TypeError):pass
     return found
 
+def open_excel_workbook(workbook):
+    """Launch the installed Excel executable with the workbook as a single argument."""
+    excel=next((path for path in registry_app_paths(('excel.exe',))
+                if path.name.lower()=='excel.exe' and path.is_file()),None)
+    if excel is None:
+        raise OSError('Excel is not available.')
+    subprocess.Popen([str(excel),str(workbook)],cwd=str(excel.parent),close_fds=True)
+
+
 def resolve_app(kind,config):
     custom=config['apps'][kind]['path']
     if custom:return Path(custom) if Path(custom).is_file() else None

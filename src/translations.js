@@ -1,7 +1,9 @@
 const Korean={
   'OrderList':'주문 목록','OrderList · Check file':'주문 목록 · 파일 확인','OrderList ✓ Updated today':'주문 목록 ✓ 오늘 갱신',
   'Choose a saved Excel workbook. Sunny Calendar reads it without editing it.':'저장된 Excel 파일을 선택하세요. 써니 캘린더는 파일을 읽기만 합니다.',
-  'Choose OrderList':'주문 목록 선택','Refresh once a day when opened':'앱을 열 때 하루 한 번 갱신',
+  'Choose OrderList':'주문 목록 선택','Open OrderList':'주문 목록 열기',
+  'The linked OrderList could not be found.':'연결된 주문 목록 파일을 찾을 수 없습니다.',
+  'Could not open the linked OrderList in Excel.':'연결된 주문 목록을 Excel에서 열 수 없습니다.','Refresh once a day when opened':'앱을 열 때 하루 한 번 갱신',
   'Last successful refresh':'마지막 갱신 성공','Shipping reminders':'출하 알림','Open rows without a usable ETD':'출하 예정일을 확인할 미출하 행',
   'Refresh now':'지금 갱신','Reading OrderList…':'주문 목록 읽는 중…',
   'Update ETDs and remaining quantities in Excel, then refresh the OrderList.':'Excel에서 출하 예정일과 잔량을 수정한 다음 주문 목록을 갱신하세요.',

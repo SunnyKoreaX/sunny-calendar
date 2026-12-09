@@ -18,7 +18,9 @@
 .orderlist-actions{justify-content:flex-end;margin-top:20px}
 .orderlist-dates{padding:0;list-style:none}
 .orderlist-dates li{display:grid;gap:4px;padding:9px 0;border-top:1px solid #dfE8f2;font-size:13px}
-@media (max-width:1020px){.orderlist-badge{display:none}}
+@media (max-width:1180px){.orderlist-status{display:none}}
+@media (max-width:1020px){.orderlist-quick-open{display:none}}
+.orderlist-file-actions{display:flex;flex-wrap:wrap;gap:6px}
 .orderlist-task.is-shipped{color:white;background:#163b68;border-color:#163b68;border-left-color:#0c2546}
 .orderlist-task.is-shipped:hover{background:#214e80}
 .orderlist-shipped{justify-self:end;display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:5px 12px;color:#174779;background:#eaf3ff;border:1px solid #bacfe7;border-radius:18px;font-weight:700;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}

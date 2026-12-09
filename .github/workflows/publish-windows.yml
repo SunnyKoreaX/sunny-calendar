@@ -39,7 +39,9 @@ jobs:
 
           Sunny-Calendar-Setup.exe를 다운로드하여 연 뒤 설치를 누르세요. 다음부터 바탕 화면 아이콘으로 실행할 수 있습니다.
 
-          This update adds read-only OrderList shipping reminders in the Windows app. In Settings, choose your own Excel workbook and turn on the daily refresh if you want it. Mark a reminder Shipped to change its banner, or click Change ETD to move it in the calendar. The workbook, saved path, and shipping data are separate from the release.
+          This update adds Open OrderList to the Windows toolbar and OrderList settings. The shortcut opens the same Excel workbook you linked for shipping reminders. The workbook, path, and shipping data stay on that computer.
+
+          The Windows app also has read-only OrderList shipping reminders. In Settings, choose your own Excel workbook and turn on the daily refresh if you want it. Mark a reminder Shipped to change its banner, or click Change ETD to move it in the calendar. The workbook, saved path, and shipping data are separate from the release.
 
           If your installed version is older than 0.4.2, download from this page once to restore future in-app update notices.
 

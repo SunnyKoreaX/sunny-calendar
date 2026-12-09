@@ -1,5 +1,10 @@
 # Change history
 
+## 0.5.1 — 2026-12-09
+
+- **Open OrderList** opens the linked workbook in Excel from the Windows toolbar or OrderList settings. It uses the same file as the daily reminder refresh.
+- If Excel or the linked workbook is unavailable, the shortcut shows a message in OrderList settings.
+
 ## 0.5.0 — 2026-12-09
 
 - The Windows app can read a locally selected Excel OrderList and create one shipping reminder per customer and month using the earliest open ETD.
