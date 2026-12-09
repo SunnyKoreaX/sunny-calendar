@@ -53,6 +53,8 @@ try {
     $taskArgs = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/NOCLOSEAPPLICATIONS','/TASKS=""',('/DIR="'+$taskSmoke+'"'))
     $taskInstall = Start-Process -FilePath (Join-Path $taskOutput 'Sunny-Calendar-Setup.exe') -ArgumentList $taskArgs -WindowStyle Hidden -PassThru -Wait
     if ($taskInstall.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $taskSmoke 'Sunny Calendar Demo.exe'))) { throw 'Installer smoke test failed.' }
+    & (Join-Path $taskSmoke 'runtime/python.exe') (Join-Path $taskSmoke 'start-calendar.py') --help
+    if ($LASTEXITCODE -ne 0) { throw 'The installed helper could not load its modules.' }
     if (Test-Path -LiteralPath (Join-Path $taskSmoke 'local-data')) { throw 'Release must not contain saved calendar data.' }
     New-Item -ItemType Directory -Path (Join-Path $taskSmoke 'local-data') | Out-Null
     Set-Content -LiteralPath (Join-Path $taskSmoke 'local-data/keep-test.txt') -Value 'Fictional test note'

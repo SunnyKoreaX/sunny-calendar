@@ -3,7 +3,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import orderlist
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location('orderlist', Path(__file__).resolve().parents[1] / 'orderlist.py')
+orderlist = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(orderlist)
 
 
 class ShippedReminderTest(unittest.TestCase):

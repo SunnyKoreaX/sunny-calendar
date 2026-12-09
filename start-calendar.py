@@ -2,9 +2,11 @@
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import argparse,json,sqlite3,threading,time,urllib.request,webbrowser,re,importlib.util
-import orderlist
+
 
 ROOT=Path(__file__).resolve().parent
+_orderlist_spec=importlib.util.spec_from_file_location('sunny_orderlist',ROOT/'orderlist.py')
+orderlist=importlib.util.module_from_spec(_orderlist_spec);_orderlist_spec.loader.exec_module(orderlist)
 _tools_spec=importlib.util.spec_from_file_location('sunny_desktop_tools',ROOT/'desktop_tools.py')
 DESKTOP_TOOLS=importlib.util.module_from_spec(_tools_spec);_tools_spec.loader.exec_module(DESKTOP_TOOLS)
 _sample_spec=importlib.util.spec_from_file_location('sunny_sample_data',ROOT/'sample_data.py')
