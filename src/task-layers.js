@@ -1,11 +1,11 @@
 import {taskTextColor} from './task-colors';
-import {sanitizeHTML,plainText} from './local-store';
+import {sanitizeHTML,plainText,taskHTML} from './local-store';
 const cache=new Map();
 export const MAX_TASKS=20;
 export const PREVIEW_TASKS=4;
 export function taskLayers(doc){
   if(Array.isArray(doc.layers)){
-    const v=doc.layers.map(x=>sanitizeHTML(typeof x==='string'?x:''));
+    const v=doc.layers.map(x=>taskHTML(typeof x==='string'?x:''));
     return v;
   }
   const html=sanitizeHTML(doc.html||'');
@@ -24,7 +24,8 @@ export function taskLayers(doc){
   }
   push();
   const result=groups.length>4?[...groups.slice(0,3),groups.slice(3).join('<br><br>')]:groups;
-  cache.set(html,result.length?result:[html]);return result.length?result:[html];
+  const cleaned=(result.length?result:[html]).map(taskHTML);
+  cache.set(html,cleaned);return cleaned;
 }
 export function layerDocument(owner,index){
   return {...owner,id:owner.id+'::task:'+index,ownerId:owner.id,layerIndex:index,completed:isTaskComplete(owner,index),teamDraft:isTeamTask(owner,index),textColor:taskTextColor(owner,index),html:taskLayers(owner)[index]||''};

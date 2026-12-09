@@ -95,6 +95,28 @@ export function plainText(html) {
   t.content.querySelectorAll('div,p,li,tr,h2,h3').forEach(n=>n.append('\n'));
   return t.content.textContent || '';
 }
+export function taskHTML(value) {
+  const template = document.createElement('template');
+  template.innerHTML = sanitizeHTML(value);
+
+  // Office clipboard HTML can start with comments and many preserved blank lines.
+  function trimStart(parent) {
+    while (parent.firstChild) {
+      const child = parent.firstChild;
+      if (child.nodeType === Node.TEXT_NODE) {
+        child.data = child.data.replace(/^[\s\u200b\u2060]+/u, '');
+        if (child.data) return true;
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+        if (/^(IMG|TABLE|HR)$/.test(child.tagName) || trimStart(child)) return true;
+      }
+      child.remove();
+    }
+    return false;
+  }
+
+  trimStart(template.content);
+  return template.innerHTML;
+}
 export function imageCount(html) { return (html.match(/<img\b/gi)||[]).length; }
 export async function imageHTML(file) {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('Choose a PNG, JPG, or WebP picture.');

@@ -1,5 +1,12 @@
 # Change history
 
+## 0.4.1 — 2026-12-09
+
+- Shaded Saturday and Sunday date boxes in light gray.
+- Fixed blank space above rich text dropped or pasted into tasks so the first line appears on calendar cards.
+- Added a blue Save & Close button next to the red Close button. Autosave is still available.
+- Gave the Open network computer button a pale red background.
+
 ## 0.4.0 — 2026-11-04
 
 - Repeating tasks with daily, weekly, monthly and yearly choices, date ranges, stop/resume, and edits synchronized to linked calendar tasks.

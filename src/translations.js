@@ -348,7 +348,7 @@ const Korean={
   'Full note formatting':'전체 내용 글자 서식','Task':'할 일','TASK':'할 일','FULL DAY':'하루 전체','REFERENCE NOTE':'참고 메모','Delete':'삭제',
   'Type your task or paste a screen capture…':'할 일을 입력하거나 캡처 화면을 붙여넣으세요…','Type your note, paste a table, or paste a screen capture…':'메모를 입력하거나 표 또는 캡처 화면을 붙여넣으세요…',
   'Type or paste here…':'여기에 입력하거나 붙여넣으세요…','Type or paste…':'입력 또는 붙여넣기…','Original Excel box:':'원본 Excel 위치:',
-  'Delete task':'할 일 삭제','Delete this task':'이 할 일 삭제','Close':'닫기','How to use Sunny Calendar':'써니전자 캘린더 사용법','Close help':'도움말 닫기',
+  'Delete task':'할 일 삭제','Delete this task':'이 할 일 삭제','Close':'닫기','Save & Close':'저장 후 닫기','How to use Sunny Calendar':'써니전자 캘린더 사용법','Close help':'도움말 닫기',
   'Your own calendar workspace':'써니전자 캘린더 사용법',
   'Click a card and type, just like a spreadsheet. Use the always-visible + on the date to add a task. The date box previews four cards. Click the date number or more tasks to see and edit the full day.':'Excel처럼 할 일 카드를 클릭하고 바로 입력하세요. 날짜 옆의 + 버튼으로 할 일을 추가합니다. 날짜 칸에는 카드 4개까지 미리 표시됩니다. 날짜 숫자나 더보기를 누르면 그날의 모든 할 일을 보고 수정할 수 있습니다.',
   'Use the small checkbox at the top left of each task. Red text means not completed; checked tasks turn black. Uncheck to reopen. Each task saves its own status.':'할 일 왼쪽 위의 작은 체크박스를 사용하세요. 빨간 글씨는 미완료, 체크한 검은 글씨는 완료입니다. 체크를 해제하면 미완료로 돌아갑니다. 완료 상태는 할 일마다 따로 저장됩니다.',

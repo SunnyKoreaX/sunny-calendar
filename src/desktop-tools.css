@@ -36,7 +36,7 @@
 .app-header .month-nav,.app-header .header-actions{flex-shrink:0}
 @media(min-width:1071px) and (max-width:1450px){.obsidian-shortcut>span,.pos-shortcut>span,.vpn-shortcut>span{display:none}.obsidian-shortcut,.pos-shortcut,.vpn-shortcut{width:31px;padding:3px}.quick-link-dock{gap:3px}.app-header{gap:10px}.brand{min-width:230px;font-size:19px}.month-nav h1{font-size:20px;margin-left:5px}.outline-button{margin-right:2px;padding:8px 12px}}
 
-.sidebar-search{margin-top:14px}.sidebar-search .search-field{margin:0}.sidebar-search-hint{display:block;font-size:10px;line-height:1.5;color:#68788e;margin:6px 2px 10px;overflow-wrap:anywhere}.sidebar-network-open{width:100%;margin-top:6px;border:1px solid #c8d7ed;border-radius:7px;background:#fff;color:#1967d2;padding:8px;font-size:11px}.sidebar-network-open:hover{background:#eaf2ff}
+.sidebar-search{margin-top:14px}.sidebar-search .search-field{margin:0}.sidebar-search-hint{display:block;font-size:10px;line-height:1.5;color:#68788e;margin:6px 2px 10px;overflow-wrap:anywhere}.sidebar-network-open{width:100%;margin-top:6px;border:1px solid #f0cdcd;border-radius:7px;background:#fff1f1;color:#a53636;padding:8px;font-size:11px}.sidebar-network-open:hover{background:#ffe6e6}
 .app .app-header .header-actions .icon-button{display:inline-flex}
 
 /* App paths belong to this workstation, never to a coworker's release. */
