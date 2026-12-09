@@ -1,0 +1,41 @@
+.orderlist-badge,.orderlist-task{color:#174779;background:#eaf3ff;border:1px solid #bacfe7}
+.orderlist-badge{white-space:nowrap;border-radius:18px;padding:6px 10px;font-size:11px;font-weight:600}
+.orderlist-badge:hover,.orderlist-task:hover{background:#dcecff}
+.orderlist-cards{display:flex;flex-direction:column;gap:4px;margin:4px 0}
+.orderlist-cards.compact{flex:none;margin:3px 0 0}
+.orderlist-task{display:flex;justify-content:space-between;align-items:center;gap:3px;text-align:left;border-radius:4px;border-left:3px solid #4c84c5;padding:5px;font-size:11px;font-weight:700;min-width:0}
+.orderlist-cards.compact .orderlist-task{padding:2px 4px;font-size:10px}
+.orderlist-task span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orderlist-task small{flex:none}
+.orderlist-dialog{width:min(440px,calc(100vw - 32px));max-height:82vh;overflow:auto;color:#17283f;background:white;border:1px solid #cbd9e7;border-radius:14px;padding:22px;box-shadow:0 14px 50px #1f304140}
+.orderlist-dialog::backdrop{background:#16284052}
+.orderlist-dialog-heading,.orderlist-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.orderlist-dialog h2{margin:0;font-size:20px}
+.orderlist-dialog p,.orderlist-switch{font-size:13px;line-height:1.5}
+.orderlist-filename{display:block;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.orderlist-switch{display:flex;align-items:center;gap:7px;margin:12px 0}
+.orderlist-error{color:#a3211a}
+.orderlist-actions{justify-content:flex-end;margin-top:20px}
+.orderlist-dates{padding:0;list-style:none}
+.orderlist-dates li{display:grid;gap:4px;padding:9px 0;border-top:1px solid #dfE8f2;font-size:13px}
+@media (max-width:1020px){.orderlist-badge{display:none}}
+.orderlist-task.is-shipped{color:white;background:#163b68;border-color:#163b68;border-left-color:#0c2546}
+.orderlist-task.is-shipped:hover{background:#214e80}
+.orderlist-shipped{justify-self:end;display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:5px 12px;color:#174779;background:#eaf3ff;border:1px solid #bacfe7;border-radius:18px;font-weight:700;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}
+.orderlist-shipped input{margin:0;accent-color:#163b68}
+.orderlist-shipped:hover{border-color:#517aa8}
+.orderlist-shipped:has(input:checked){color:white;background:#163b68;border-color:#163b68}
+.orderlist-shipped:focus-within{outline:2px solid #5a8cc4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.orderlist-shipped{transition:none}}
+.orderlist-reminder-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.orderlist-etd-calendar{justify-self:end;width:min(228px,100%);padding:9px;margin:3px 0 5px;border:1px solid #cbd9e7;border-radius:10px;background:#f8fbff}
+.orderlist-etd-month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.orderlist-etd-month button{width:27px;height:25px;color:#174779;border-radius:5px;font-size:18px}
+.orderlist-etd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;text-align:center;gap:2px}
+.orderlist-etd-days span{font-size:10px;color:#4b617b}
+.orderlist-etd-days button{min-height:25px;border-radius:5px;color:#17375b;font-size:11px}
+.orderlist-etd-days button[aria-pressed=true]{background:#163b68;color:white}
+.orderlist-etd-days button:hover:not([aria-pressed=true]),.orderlist-etd-month button:hover{background:#e0edfc}
+.orderlist-etd-submit{display:flex;justify-content:flex-end;margin-top:8px}
+.orderlist-etd-submit .primary-button{padding:5px 17px}
+.orderlist-etd-submit .primary-button:disabled{opacity:.48}

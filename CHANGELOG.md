@@ -1,5 +1,11 @@
 # Change history
 
+## 0.5.0 — 2026-12-09
+
+- The Windows app can read a locally selected Excel OrderList and create one shipping reminder per customer and month using the earliest open ETD.
+- Choose whether to refresh on first open each day or refresh manually. The workbook is read-only.
+- Mark reminders Shipped to give them a dark blue banner, or select Change ETD to move a reminder from a small calendar. Changes are saved on that computer.
+
 ## 0.4.2 — 2026-12-09
 
 - Updated the Windows update checker and download links after the GitHub repository moved. Install this version once from the release page to resume update notices.

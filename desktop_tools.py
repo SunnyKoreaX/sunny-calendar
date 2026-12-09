@@ -194,7 +194,7 @@ def resolve_app(kind,config):
     else:return None
     return next((p for p in candidates if p.is_file()),None)
 
-def pick_app_file():
+def pick_windows_file(file_filter, title, extension):
     """Windows common file dialog, with no command shell or app execution."""
     class OpenFileName(ctypes.Structure):
         _fields_=[('lStructSize',wintypes.DWORD),('hwndOwner',wintypes.HWND),('hInstance',wintypes.HINSTANCE),
@@ -210,15 +210,18 @@ def pick_app_file():
     dialog.CommDlgExtendedError.restype=wintypes.DWORD
     buffer=ctypes.create_unicode_buffer(32768)
     request=OpenFileName();request.lStructSize=ctypes.sizeof(request)
-    request.lpstrFilter='Windows apps (*.exe)\0*.exe\0\0';request.nFilterIndex=1
+    request.lpstrFilter=file_filter;request.nFilterIndex=1
     request.lpstrFile=ctypes.cast(buffer,wintypes.LPWSTR);request.nMaxFile=len(buffer)
     request.lpstrInitialDir=os.environ.get('SystemDrive','C:')+'\\'
-    request.lpstrTitle='Choose app / 앱 선택';request.lpstrDefExt='exe'
+    request.lpstrTitle=title;request.lpstrDefExt=extension
     # Explorer, file/path must exist, keep working directory, resizable, no Recent entry.
     request.Flags=0x00080000|0x00001000|0x00000800|0x00000008|0x00800000|0x02000000
     if dialog.GetOpenFileNameW(ctypes.byref(request)):return buffer.value
-    if dialog.CommDlgExtendedError():raise ValueError('Could not open the app picker. Paste the app file path instead.')
+    if dialog.CommDlgExtendedError():raise ValueError('Could not open the Windows file picker.')
     return ''
+
+def pick_app_file():
+    return pick_windows_file('Windows apps (*.exe)\0*.exe\0\0','Choose app / 앱 선택','exe')
 
 def choose_app_file():
     """Choose a file only; saved settings are changed after the user presses Save."""

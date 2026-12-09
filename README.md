@@ -47,6 +47,7 @@ This edition uses loopback port 4176, its own Windows identity and its own local
 - Direct multiline task editing, four preview cards, full-day view for extra tasks, font sizes, completion checkboxes, confirmed deletion and Undo.
 - Editable sample monthly/permanent memos, screenshot paste/resizing, tables and note backup/restore.
 - English/Korean labels, help and hover tips.
+- OrderList shipping reminders in the Windows app. Use **Settings → OrderList → Choose OrderList** to select your own .xlsx workbook. The **PO-List 2020~current** sheet uses row 2 headings with CUSTOMER in C, ETD in K, and remaining quantity (TOTAL) in U. Enable the daily refresh or click **Refresh now**. Sunny Calendar reads Excel without editing it. Shipped marks and calendar date changes stay on that computer.
 - Obsidian, Sunny POS and SoftEther VPN launch buttons where those apps are installed. Users handle POS sign-in and VPN connections. Common install locations are detected on each computer. Use **··· > Apps on this computer > Choose app > Save** to choose a different POS, VPN or Obsidian executable. Obsidian is optional and hidden if absent. These paths are never shared or included in releases.
 - Three empty shortcut slots and filename search. Users choose their own local/shared folders. A network address such as \\COMPUTER opens through File Explorer using existing Windows access.
 
