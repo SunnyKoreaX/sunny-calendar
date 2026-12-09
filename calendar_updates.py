@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from contextlib import closing
 import datetime, hashlib, json, os, re, shutil, subprocess, tempfile, threading, time, urllib.request, webbrowser
 
-REPOSITORY='BlessedHero/sunny-calendar'
+REPOSITORY='SunnyKoreaX/sunny-calendar'
 API='https://api.github.com/repos/'+REPOSITORY+'/releases/latest'
 ASSET='Sunny-Calendar-Setup.exe'
 VERSION=re.compile(r'^v?(\d+)\.(\d+)\.(\d+)$')

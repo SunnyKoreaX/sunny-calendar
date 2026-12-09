@@ -1,6 +1,6 @@
 # Sunny Calendar · 써니전자 캘린더
 
-[![Install for Windows / 윈도우 설치](public/install-windows.svg)](https://github.com/BlessedHero/sunny-calendar/releases/latest/download/Sunny-Calendar-Setup.exe)
+[![Install for Windows / 윈도우 설치](public/install-windows.svg)](https://github.com/SunnyKoreaX/sunny-calendar/releases/latest/download/Sunny-Calendar-Setup.exe)
 
 **For coworkers:** click the blue button, open **Sunny-Calendar-Setup.exe**, then click **Install**. Use the Sunny Calendar desktop shortcut next time. No GitHub account, Codex, Node.js or Python is needed.
 

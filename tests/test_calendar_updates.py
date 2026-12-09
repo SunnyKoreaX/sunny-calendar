@@ -47,7 +47,7 @@ class UpdateTests(unittest.TestCase):
             db.commit()
         with patch.object(updates,'fetch_latest',return_value='0.3.1'),patch.object(updates.webbrowser,'open',return_value=True) as opened:
             result=self.manager.open_installer()
-            self.assertTrue(result['backupCreated']);opened.assert_called_once_with('https://github.com/BlessedHero/sunny-calendar/releases/download/v0.3.1/Sunny-Calendar-Setup.exe',new=2)
+            self.assertTrue(result['backupCreated']);opened.assert_called_once_with('https://github.com/SunnyKoreaX/sunny-calendar/releases/download/v0.3.1/Sunny-Calendar-Setup.exe',new=2)
         files=list((self.data/'backups').glob('*.json'));self.assertEqual(len(files),1)
         backup=json.loads(files[0].read_text());self.assertEqual(backup['format'],'sunny-calendar-backup');self.assertEqual(backup['docs'],[doc])
         with closing(sqlite3.connect(self.data/'calendar.sqlite')) as db:self.assertEqual(json.loads(db.execute('SELECT body FROM documents').fetchone()[0]),doc)

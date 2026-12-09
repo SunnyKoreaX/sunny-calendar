@@ -1,5 +1,9 @@
 # Change history
 
+## 0.4.2 — 2026-12-09
+
+- Updated the Windows update checker and download links after the GitHub repository moved. Install this version once from the release page to resume update notices.
+
 ## 0.4.1 — 2026-12-09
 
 - Shaded Saturday and Sunday date boxes in light gray.

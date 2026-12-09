@@ -39,6 +39,8 @@ jobs:
 
           Sunny-Calendar-Setup.exe를 다운로드하여 연 뒤 설치를 누르세요. 다음부터 바탕 화면 아이콘으로 실행할 수 있습니다.
 
+          Install this version once from this page to restore in-app update notices after the GitHub repository move.
+
           This update adds gray weekend shading, fixes task titles after dropping or pasting rich text, adds Save & Close, and gives the network computer button a pale red background.
 
           Includes repeating tasks, editable shortcuts, a weekly task list, and monthly shipment records with guarded local Excel test-copy updates. Microsoft Excel is required for Excel updates. The original source workbook is never modified.
