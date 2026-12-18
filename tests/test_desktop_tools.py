@@ -32,9 +32,31 @@ class AppLinksTests(unittest.TestCase):
         self.make_app('Order/sales(old).exe')
         self.assertIsNone(tools.resolve_app('pos',self.config))
 
-    def test_32bit_vpn_is_detected(self):
-        app=self.make_app('Program Files (x86)/SoftEther VPN Client/vpncmgr.exe')
-        self.assertEqual(tools.resolve_app('vpn',self.config),app)
+    def test_client_terminal_uses_only_the_locally_selected_app(self):
+        old_vpn=self.make_app('Program Files/Old VPN/vpncmgr.exe')
+        config=tools.defaults()
+        config['apps']['vpn']={'path':str(old_vpn)}
+        tools.save_config(self.root,config)
+        with patch.object(tools,'open_desktop_app') as opened:
+            result=tools.handle_post('/local-api/tools/open',{'kind':'terminal'},self.root)
+            self.assertEqual(result,{'opened':False,'needsSetup':'terminal'})
+            opened.assert_not_called()
+
+            terminal=self.make_app('Company apps/ClientTerminal.exe')
+            config['apps']['terminal']['path']=str(terminal)
+            tools.save_config(self.root,config)
+            self.assertTrue(tools.handle_post('/local-api/tools/open',{'kind':'terminal'},self.root)['opened'])
+            self.assertEqual(Path(opened.call_args.args[0]),terminal)
+
+    def test_existing_client_terminal_shortcut_carries_forward(self):
+        terminal=self.make_app('Company apps/ClientTerminal.exe')
+        config=tools.defaults()
+        config['apps'].pop('terminal')
+        config['apps']['vpn']={'label':'Client Terminal','path':str(terminal)}
+        migrated=tools.validate_config(config)
+        self.assertEqual(migrated['apps']['terminal']['path'],str(terminal))
+        self.assertNotIn('vpn',migrated['apps'])
+        self.assertEqual(tools.resolve_app('terminal',migrated),terminal)
 
     def test_saved_path_wins_and_missing_path_does_not_open_another_app(self):
         app=self.make_app('Custom location/POS.exe')
@@ -50,7 +72,7 @@ class AppLinksTests(unittest.TestCase):
         value=tools.read_config(self.root)
         self.assertEqual(value['roots'],old['roots'])
         self.assertEqual(value['links'][0],old['links'][0])
-        self.assertEqual(set(value['apps']),{'pos','vpn','obsidian'})
+        self.assertEqual(set(value['apps']),{'pos','terminal','obsidian'})
 
     def test_app_path_rejects_commands_scripts_and_device_paths(self):
         for bad in ['notepad.exe',r'C:\app.cmd',r'C:\app.exe --password secret',r'\\?\C:\app.exe',r'C:\app.exe\nother']:

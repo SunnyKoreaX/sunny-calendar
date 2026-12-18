@@ -48,7 +48,7 @@ This edition uses loopback port 4176, its own Windows identity and its own local
 - Editable sample monthly/permanent memos, screenshot paste/resizing, tables and note backup/restore.
 - English/Korean labels, help and hover tips.
 - OrderList shipping reminders in the Windows app. Use **Settings → OrderList → Choose OrderList** to select your own .xlsx workbook. The **PO-List 2020~current** sheet uses row 2 headings with CUSTOMER in C, ETD in K, and remaining quantity (TOTAL) in U. Enable the daily refresh or click **Refresh now**. **Open OrderList** opens that linked file in Microsoft Excel. Sunny Calendar reads Excel without editing it. Shipped marks and calendar date changes stay on that computer.
-- Obsidian, Sunny POS and SoftEther VPN launch buttons where those apps are installed. Users handle POS sign-in and VPN connections. Common install locations are detected on each computer. Use **··· > Apps on this computer > Choose app > Save** to choose a different POS, VPN or Obsidian executable. Obsidian is optional and hidden if absent. These paths are never shared or included in releases.
+- The Windows toolbar includes Obsidian, Sunny POS, and Client Terminal. Click **Client Terminal**, choose the app file on your computer, and click **Save**. Each computer saves its own selection.
 - Three empty shortcut slots and filename search. Users choose their own local/shared folders. A network address such as \\COMPUTER opens through File Explorer using existing Windows access.
 
 ## 한국어 시작 안내
@@ -77,7 +77,7 @@ Setup programs are built with Inno Setup 7.1.1 by Jordan Russell and contributor
 
 ## Public web version
 
-The public calendar runs in your browser and stores notes in that browser. Use the blue **Download the Windows app** link for POS/VPN launchers and Windows/network folders. Browser notes and installed-app notes are separate; Export backup and Restore backup can move a copy. The public site does not enable coworker sync.
+The public calendar runs in your browser and stores notes in that browser. Use the blue **Download the Windows app** link for desktop app shortcuts and Windows/network folders. Browser notes and installed-app notes are separate; Export backup and Restore backup can move a copy. The public site does not enable coworker sync.
 
 
 ## Repeating tasks, weekly list and editable shortcuts

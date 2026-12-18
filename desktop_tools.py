@@ -12,7 +12,7 @@ OPEN_TYPES={'.pdf','.xlsx','.xls','.xlsm','.docx','.doc','.pptx','.ppt','.txt','
 SKIP={'.git','node_modules','$recycle.bin','system volume information','__pycache__','.obsidian'}
 
 def defaults():
-    return {'roots':[{'label':'Work files','path':str(Path.home()/'Documents'/'Work_files')}], 'links':[{'label':'','target':''} for _ in range(3)], 'apps':{kind:{'path':'','visible':True} for kind in ('obsidian','pos','vpn')}}
+    return {'roots':[{'label':'Work files','path':str(Path.home()/'Documents'/'Work_files')}], 'links':[{'label':'','target':''} for _ in range(3)], 'apps':{kind:{'path':'','visible':True} for kind in ('obsidian','pos','terminal')}}
 
 def read_config(data):
     try:
@@ -65,7 +65,11 @@ def validate_config(value):
     apps=value.get('apps',{})
     if not isinstance(apps,dict):raise ValueError('Invalid app settings.')
     clean_apps={}
-    for kind in ('obsidian','pos','vpn'):
+    legacy=apps.get('vpn')
+    if 'terminal' not in apps and isinstance(legacy,dict) and str(legacy.get('label','')).strip().casefold() in ('client terminal','클라이언트 터미널'):
+        # Carry forward shortcuts already assigned to Client Terminal before it had its own slot.
+        apps={**apps,'terminal':legacy}
+    for kind in ('obsidian','pos','terminal'):
         entry=apps.get(kind,{})
         if not isinstance(entry,dict) or not isinstance(entry.get('visible',True),bool):raise ValueError('Invalid app settings.')
         clean_apps[kind]={'path':app_path(entry.get('path','')),'visible':entry.get('visible',True),'label':str(entry.get('label','')).strip()[:40],'target':link_target(entry.get('target','')),'browserProfile':profile_id(entry.get('browserProfile',''))}
@@ -194,10 +198,7 @@ def resolve_app(kind,config):
         try:candidates=[p for p in order.glob('sales*.exe') if p.is_file()]
         except OSError:candidates=[]
         return candidates[0] if len(candidates)==1 else None
-    if kind=='vpn':
-        names=('vpncmgr_x64.exe','vpncmgr.exe')
-        candidates=registry_app_paths(names)+[base/'SoftEther VPN Client'/name for base in program_roots for name in names]
-    elif kind=='obsidian':
+    if kind=='obsidian':
         local=Path(os.environ.get('LOCALAPPDATA',''))
         candidates=registry_app_paths(('Obsidian.exe',))+[local/'Programs/Obsidian/Obsidian.exe',local/'Obsidian/Obsidian.exe']+[base/'Obsidian/Obsidian.exe' for base in program_roots]
     else:return None
@@ -347,7 +348,7 @@ def handle_post(path,payload,data):
     if path=='/local-api/tools/choose-app':return choose_app_file()
     if path=='/local-api/tools/open':
         kind=payload.get('kind')
-        if kind in ('obsidian','pos','vpn'):
+        if kind in ('obsidian','pos','terminal'):
             config=read_config(data);entry=config['apps'][kind]
             if entry.get('target'):
                 open_target(entry['target'],entry.get('browserProfile',''));return {'opened':True}

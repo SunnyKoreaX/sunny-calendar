@@ -208,6 +208,8 @@ const Korean={
   "Automatic — or choose the app file":"자동으로 찾기 — 또는 앱 파일 선택",
   "Choosing app…":"앱 선택 중…",
   "Choose app":"앱 선택",
+  "Client Terminal":"클라이언트 터미널",
+  "Choose the Client Terminal app on this computer.":"이 컴퓨터에서 클라이언트 터미널 앱을 선택하세요.",
   "Use automatic":"자동으로 찾기",
   "Saved for this computer only.":"이 컴퓨터에서만 사용하는 설정입니다.",
   "Found automatically.":"이 컴퓨터에서 앱을 찾았습니다.",

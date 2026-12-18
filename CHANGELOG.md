@@ -1,5 +1,9 @@
 # Change history
 
+## 0.5.2 — 2026-12-18
+
+- Client Terminal replaces VPN in the Windows toolbar. The first click lets you choose the Client Terminal app on this computer.
+
 ## 0.5.1 — 2026-12-09
 
 - **Open OrderList** opens the linked workbook in Excel from the Windows toolbar or OrderList settings. It uses the same file as the daily reminder refresh.
