@@ -75,12 +75,20 @@ export function OrderListBadge({orderList,onOpen,today}) {
   const {t} = useI18n();
   const {state,busy,action} = orderList;
   if (!state?.file) return null;
-  const label = state.error ? 'OrderList · Check file' : state.lastSuccess.startsWith(today) ? 'OrderList ✓ Updated today' : 'OrderList';
-  return <>
-    <button type="button" className="orderlist-badge orderlist-status" onClick={onOpen}>{t(label)}</button>
-    <button type="button" className="orderlist-badge orderlist-quick-open" title={state.file} disabled={busy}
-      onClick={async()=>{if (!await action('open')) onOpen();}}>{t('Open OrderList')}</button>
-  </>;
+  const updated = state.lastSuccess?.startsWith(today);
+  const label = state.error ? 'OrderList · Check file' : updated ? 'OrderList ✓ Updated today' : 'OrderList';
+  return <div className="orderlist-shortcut">
+    <button type="button" className="orderlist-badge orderlist-quick-open" title={state.file} aria-label={t('Open OrderList')} disabled={busy}
+      onClick={async()=>{if (!await action('open')) onOpen();}}>
+      <svg viewBox="0 0 20 20" className="icon" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><path d="M2 8h16M2 13h16M8 8v10"/></svg>
+      <span>{t('Open OrderList')}</span>
+    </button>
+    <button type="button" className={'orderlist-badge orderlist-status '+(state.error?'warning':updated?'current':'')}
+      title={t(label)} aria-label={t(label)} onClick={onOpen}>
+      <span>{t(state.error?'Check file':updated?'Updated today':'OrderList')}</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+  </div>;
 }
 
 function OrderListDialog({title,onClose,children}) {
@@ -99,7 +107,7 @@ export function OrderListSettings({orderList,onClose}) {
   const last = state.lastSuccess && new Intl.DateTimeFormat(language==='ko'?'ko-KR':'en-US',{
     dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'
   }).format(new Date(state.lastSuccess));
-  const invalidBalance = state.error.match(/^Check the remaining quantity in column U, row (\d+)\.$/);
+  const invalidBalance = state.error?.match(/^Check the remaining quantity in column U, row (\d+)\.$/);
   return <OrderListDialog title={t('OrderList')} onClose={onClose}>
     <p>{t('Choose a saved Excel workbook. Sunny Calendar reads it without editing it.')}</p>
     <div className="orderlist-file-actions">

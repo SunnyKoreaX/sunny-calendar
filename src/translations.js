@@ -1,4 +1,8 @@
 const Korean={
+  'Check file':'파일 확인','Updated today':'오늘 갱신',
+  'Focus':'집중 보기','Exit focus':'집중 보기 종료','More shortcuts':'바로가기 더보기',
+  'No pinned notes':'고정한 메모가 없습니다','No notes this month':'이번 달 메모가 없습니다',
+  'Click Aa above the calendar for formatting. Focus hides both side panels. Click again to bring them back.':'캘린더 위의 Aa를 누르면 글자 서식 도구가 표시됩니다. 집중 보기를 누르면 양쪽 패널이 숨겨지고 다시 누르면 원래대로 돌아옵니다.',
   'OrderList':'주문 목록','OrderList · Check file':'주문 목록 · 파일 확인','OrderList ✓ Updated today':'주문 목록 ✓ 오늘 갱신',
   'Choose a saved Excel workbook. Sunny Calendar reads it without editing it.':'저장된 Excel 파일을 선택하세요. 써니 캘린더는 파일을 읽기만 합니다.',
   'Choose OrderList':'주문 목록 선택','Open OrderList':'주문 목록 열기',

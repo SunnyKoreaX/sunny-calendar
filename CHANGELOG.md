@@ -1,5 +1,13 @@
 # Change history
 
+## 0.6.0 — 2026-12-30
+
+- Refreshed the calendar with translucent panels, compact task cards, and a separate month toolbar.
+- The top bar fits whole shortcut buttons as the window changes size. Find extra shortcuts under **•••**.
+- Click **Focus** to hide or restore both side panels. On small screens, open either panel over the calendar.
+- Click **Aa** for formatting. Press **Ctrl+Enter** in a task to save and close.
+- Personal shortcut settings, linked workbooks, and saved calendar data remain local to each computer.
+
 ## 0.5.2 — 2026-12-18
 
 - Client Terminal replaces VPN in the Windows toolbar. The first click lets you choose the Client Terminal app on this computer.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".6">
+      <stop stop-color="#c2dffb"/><stop offset=".33" stop-color="#e0ecff"/>
+      <stop offset=".7" stop-color="#dcdffc"/><stop offset="1" stop-color="#cbc9fa"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="1" x2=".86" y2=".06">
+      <stop stop-color="#85c6f8"/><stop offset=".5" stop-color="#b0bafb"/><stop offset="1" stop-color="#f3dcff"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1=".8" y1="0" x2=".3" y2="1">
+      <stop stop-color="#fafaff"/><stop offset=".45" stop-color="#b9cef9"/><stop offset=".97" stop-color="#84b3f5"/>
+    </linearGradient>
+    <linearGradient id="light" x2="1" y2=".28">
+      <stop stop-color="#a8e7ff"/><stop offset=".45" stop-color="#e3f4ff"/><stop offset="1" stop-color="#91c5fa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1600V980H0Z"/>
+  <path fill="url(#wave)" d="M0 890C520 130 1130 790 1600 161V980H0Z"/>
+  <path fill="url(#ribbon)" stroke="#ffffff80" stroke-width="2" d="M-40 380C500-200 1180 1320 1660 420V1080H-40Z"/>
+  <path fill="url(#light)" stroke="#fff9" stroke-width="2" d="M-20 718C480 1190 1300 74 1640 843V1040H-20Z"/>
+  <path fill="url(#wave)" opacity=".68" d="M-20 893C520 1210 1080 398 1640 690V1040H-20Z"/>
+</svg>

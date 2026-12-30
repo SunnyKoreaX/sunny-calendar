@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState,createContext,useContext} from 'react';
 import {useI18n} from './i18n';
 import './desktop-tools.css';
+import {useDismiss} from './CalendarChrome';
 const webOnly=!['127.0.0.1','localhost'].includes(window.location.hostname);
 const Context=createContext(null);
 export const useDesktopTools=()=>useContext(Context);
@@ -31,11 +32,46 @@ const appIcons={obsidian:'/obsidian-shortcut.svg',pos:'/sunny-pos-icon.png'};
 function ShortcutIcon({source}){return <img src={source||'/icons/apps.svg'} alt="" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src='/icons/apps.svg';}}/>;}
 export function QuickLinks(){
   const {t}=useI18n(),{config,open,setEditing}=useContext(Context);
-  return <nav className="quick-link-dock" aria-label={t('App shortcuts')}>
-    {appKinds.filter(kind=>config?.apps?.[kind]?.visible!==false&&(kind!=='obsidian'||config?.apps?.[kind]?.target||config?.appStatus?.[kind]?.found!==false)).map(kind=>{const label=config?.apps?.[kind]?.label||t(appNames[kind]);return <button key={kind} className="personal-shortcut" aria-label={t('Open shortcut')+' '+label} title={label+' · '+t('Right-click to edit or remove.')} onContextMenu={e=>{e.preventDefault();setEditing({type:'apps',app:kind});}} onClick={()=>open({kind})}><ShortcutIcon source={config?.appIcons?.[kind]||appIcons[kind]}/><span>{label}</span></button>;})}
-    {config?.links?.map((link,index)=>link.target&&<button key={index} className="personal-shortcut" aria-label={t('Open shortcut')+' '+link.label} title={link.label+' · '+t('Right-click to edit or remove.')} onContextMenu={e=>{e.preventDefault();setEditing({type:'links',index});}} onClick={()=>open({kind:'link',index})}><ShortcutIcon source={config?.linkIcons?.[index]}/><span>{link.label}</span></button>)}
-    <button className="shortcut-slot" aria-label={t('Add shortcut')} title={t('Add shortcut')} onClick={()=>setEditing({type:'links',add:true})}><Icon name="add"/></button>
-    <button className="shortcut-settings" aria-label={t('Edit shortcuts')} title={t('Edit shortcuts')} onClick={()=>setEditing({type:'links'})}>···</button>
+  const [expanded,setExpanded]=useState(false);
+  const dock=useDismiss(expanded,()=>setExpanded(false));
+  const [width,setWidth]=useState(0);
+  useEffect(()=>{
+    const resize=new ResizeObserver(([entry])=>setWidth(Math.floor(entry.contentRect.width)));
+    resize.observe(dock.current);
+    return ()=>resize.disconnect();
+  },[]);
+  const apps=appKinds.filter(kind=>config?.apps?.[kind]?.visible!==false&&
+    (kind!=='obsidian'||config?.apps?.[kind]?.target||config?.appStatus?.[kind]?.found!==false))
+    .map(kind=>({key:kind,label:config?.apps?.[kind]?.label||t(appNames[kind]),source:config?.appIcons?.[kind]||appIcons[kind],
+      payload:{kind},edit:{type:'apps',app:kind}}));
+  const links=(config?.links||[]).flatMap((link,index)=>link.target?[{
+    key:'link-'+index,label:link.label,source:config?.linkIcons?.[index],payload:{kind:'link',index},edit:{type:'links',index}
+  }]:[]);
+  const buttons=[...apps,...links];
+  // Only place whole shortcuts in the dock. Leave room for Add and More.
+  const showAdd=width>=80;
+  const available=width-(showAdd?80:40);
+  const labels=available>=Math.min(buttons.length,6)*150;
+  const count=Math.max(0,Math.min(6,Math.floor(available/(labels?150:40))));
+  const shortcut=({key,label,source,payload,edit},inMenu=false)=>
+    <button key={key} className="personal-shortcut" aria-label={t('Open shortcut')+' '+label} title={label+' · '+t('Right-click to edit or remove.')}
+      onContextMenu={e=>{e.preventDefault();setExpanded(false);setEditing(edit);}}
+      onClick={()=>{setExpanded(false);open(payload);}}>
+      <ShortcutIcon source={source}/>{(labels||inMenu)&&<span>{label}</span>}
+    </button>;
+  const add=<button className="shortcut-slot" aria-label={t('Add shortcut')} title={t('Add shortcut')}
+    onClick={()=>{setExpanded(false);setEditing({type:'links',add:true});}}><Icon name="add"/>{!showAdd&&t('Add shortcut')}</button>;
+  return <nav ref={dock} className="quick-link-dock" aria-label={t('App shortcuts')}>
+    <div className="dock-strip">
+      {buttons.slice(0,count).map(entry=>shortcut(entry))}
+      {showAdd&&add}
+      <button className="shortcut-settings" aria-expanded={expanded} aria-label={t('More shortcuts')} title={t('More shortcuts')} onClick={()=>setExpanded(!expanded)}>•••</button>
+    </div>
+    {expanded&&<div className="shortcut-overflow">
+      {buttons.slice(count).map(entry=>shortcut(entry,true))}
+      {!showAdd&&add}
+      <button onClick={()=>{setExpanded(false);setEditing({type:'links'});}}><Icon name="settings"/>{t('Edit shortcuts')}</button>
+    </div>}
   </nav>;
 }
 export function FileSearchLauncher(){

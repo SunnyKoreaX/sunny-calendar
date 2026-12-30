@@ -39,11 +39,13 @@ jobs:
 
           Sunny-Calendar-Setup.exe를 다운로드하여 연 뒤 설치를 누르세요. 다음부터 바탕 화면 아이콘으로 실행할 수 있습니다.
 
-          This update adds Client Terminal to the Windows toolbar in place of VPN. Click it to choose the Client Terminal app on your computer, then click Save.
+          This update gives the calendar a lighter glass look and more room for tasks. The toolbar adjusts to the window. Extra shortcuts sit under •••.
 
-          Open OrderList is available in the Windows toolbar and OrderList settings. The shortcut opens the same Excel workbook you linked for shipping reminders. The workbook, path, and shipping data stay on that computer.
+          Click Focus to hide or bring back the side panels. Click Aa for text formatting. Press Ctrl+Enter in the task editor to save and close.
 
-          The Windows app also has read-only OrderList shipping reminders. In Settings, choose your own Excel workbook and turn on the daily refresh if you want it. Mark a reminder Shipped to change its banner, or click Change ETD to move it in the calendar. The workbook, saved path, and shipping data are separate from the release.
+          창 크기에 따라 도구 모음이 자동으로 조정됩니다. 더 많은 바로가기는 •••에서, 글자 서식은 Aa에서 찾을 수 있습니다. 작업 편집 중 Ctrl+Enter를 누르면 저장하고 닫습니다.
+
+          Your saved tasks, personal shortcuts, and OrderList settings stay on your computer. Each user can choose their own apps and workbook in the Windows edition.
 
           If your installed version is older than 0.4.2, download from this page once to restore future in-app update notices.
 
