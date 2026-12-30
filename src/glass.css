@@ -389,6 +389,21 @@ dialog[open],.info-dialog,.review-dialog {
 dialog[open]::backdrop,.modal-backdrop,.drawer-shade {background:#25365d3d;backdrop-filter:blur(5px);animation:fade .18s}
 dialog h2,.dialog-title h2,.info-dialog h2,.tools-settings-heading h2 {font-weight:640;letter-spacing:-.55px}
 .note-dialog>.rich-editor,.full-day-tasks {background:white}
+.task-preview {font-size:13px}
+.task-preview-meta {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;margin:10px 0;color:#415478}
+.task-preview-meta .task-check {position:static;display:inline-flex;gap:6px;align-items:center;font-size:11px;width:auto;white-space:nowrap}
+.task-preview-team {display:block;color:#14653a;margin:8px 0}
+.task-preview-body {border-top:1px solid #dce6f5;max-height:32vh;overflow:auto;padding:14px 0;line-height:1.55;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.task-preview-body:empty {display:none}
+.task-preview-body img,.task-preview-body .photo {max-width:100%;height:auto;resize:none}
+.task-preview-body .photo {display:inline-block}
+.task-preview-body table {border-collapse:collapse;white-space:normal}
+.task-preview-body :is(td,th) {border:1px solid #ccd7e8;padding:4px 7px}
+.task-preview .orderlist-shipped {font-size:13px;line-height:18px}
+.task-preview .orderlist-etd-calendar {margin:12px 0 0 auto}
+.task-preview-hint {margin:12px 0 0;color:#415478}
+.full-day-preview {display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#1457ac}
+.full-day-preview .icon {width:12px;height:12px}
 .dialog-bottom,.dialog-tip {background:transparent}
 .dialog-close-actions .editor-close-button {background:linear-gradient(#df453e,#bb241f);border-color:#d6332a;box-shadow:inset 0 2px 2px #fff4,0 3px 10px #b0202026}
 .dialog-close-actions .editor-close-button:hover:not(:disabled) {background:#aa221c}

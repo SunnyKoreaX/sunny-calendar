@@ -1,5 +1,12 @@
 # Change history
 
+## 0.6.1 — 2026-12-30
+
+- Choose **More** on a calendar task or select a row in **My Tasks** for a compact preview. **Edit** opens the full editor.
+- Choose **Change date**, pick a day, and click **Enter**. Both dates save together, including the task's formatting, pictures, completion, and team color.
+- Moving one repeating task leaves the original schedule in place. The moved task becomes independent.
+- The selected day stays visible in the task and shipping date pickers. Check the date beside **Enter** before saving.
+
 ## 0.6.0 — 2026-12-30
 
 - Refreshed the calendar with translucent panels, compact task cards, and a separate month toolbar.

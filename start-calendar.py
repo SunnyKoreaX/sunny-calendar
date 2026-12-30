@@ -1,4 +1,5 @@
 """Sunny Calendar: private loopback-only launcher and local data file."""
+from contextlib import closing
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import argparse,json,sqlite3,threading,time,urllib.request,webbrowser,re,importlib.util
@@ -51,9 +52,9 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/local-api/shipments':self.reply(SHIPMENTS.state(DATA));return
         if DESKTOP_TOOLS.handle_get(self,self.path,DATA):return
         if UPDATES.handle_get(self,self.path):return
-        if self.path=='/local-api/status':self.reply({'app':'Sunny Calendar','storage':'local-file','version':1,'edition':'clean-test'});return
+        if self.path=='/local-api/status':self.reply({'app':'Sunny Calendar','storage':'local-file','version':1,'edition':'clean-test','taskMoves':True});return
         if self.path=='/local-api/documents':
-            with LOCK,connection() as db:
+            with LOCK,closing(connection()) as db,db:
                 records=[]
                 for body,rev in db.execute('SELECT body,revision FROM documents'):
                     value=json.loads(body);value['_revision']=rev;records.append(value)
@@ -93,22 +94,36 @@ class Handler(SimpleHTTPRequestHandler):
                 payload=json.loads(self.rfile.read(n))
                 if not isinstance(payload,dict):raise ValueError('Invalid shipment request')
                 def shipment_documents():
-                    with LOCK,connection() as db:return [json.loads(row[0]) for row in db.execute('SELECT body FROM documents')]
+                    with LOCK,closing(connection()) as db,db:return [json.loads(row[0]) for row in db.execute('SELECT body FROM documents')]
                 self.reply(SHIPMENTS.handle_post(self.path,payload,DATA,shipment_documents));return
             if self.path.startswith('/local-api/tools/'):
                 if n>32768:raise ValueError('Desktop settings are too large.')
                 payload=json.loads(self.rfile.read(n))
                 if not isinstance(payload,dict):raise ValueError('Invalid settings.')
                 self.reply(DESKTOP_TOOLS.handle_post(self.path,payload,DATA));return
-            payload=json.loads(self.rfile.read(n));doc=payload['doc'];key=doc['id'];expected=int(payload['expectedRevision'])
-            if not isinstance(key,str) or not DOC_ID.fullmatch(key) or not isinstance(doc.get('html'),str):raise ValueError('Document')
-            doc.pop('_revision',None)
-            with LOCK,connection() as db:
-                row=db.execute('SELECT revision FROM documents WHERE id=?',(key,)).fetchone();current=row[0] if row else 0
-                if current!=expected:self.reply({'error':'changed-in-another-window'},409);return
-                rev=current+1
-                db.execute('INSERT INTO documents(id,body,revision) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,revision=excluded.revision',(key,json.dumps(doc,ensure_ascii=False),rev))
-            self.reply({'revision':rev})
+            payload=json.loads(self.rfile.read(n))
+            moving='move' in payload
+            items=payload['move'] if moving else [payload]
+            if not isinstance(items,list) or len(items)!=(2 if moving else 1):raise ValueError('Document count')
+            writes={}
+            for item in items:
+                doc=item['doc'];key=doc['id'];expected=int(item['expectedRevision'])
+                if not isinstance(key,str) or not DOC_ID.fullmatch(key) or not isinstance(doc.get('html'),str):raise ValueError('Document')
+                if moving and (key in writes or doc.get('kind')!='day' or key!='work:'+str(doc.get('date'))):raise ValueError('Task dates')
+                doc.pop('_revision',None)
+                writes[key]=(json.dumps(doc,ensure_ascii=False),expected)
+            # Check both dates before writing either one. A conflict or disk error
+            # must leave the task on its original date.
+            with LOCK,closing(connection()) as db,db:
+                # The first launch may already have started a write for sample tasks.
+                if not db.in_transaction:db.execute('BEGIN IMMEDIATE')
+                for key,(_,expected) in writes.items():
+                    row=db.execute('SELECT revision FROM documents WHERE id=?',(key,)).fetchone()
+                    if (row[0] if row else 0)!=expected:
+                        self.reply({'error':'changed-in-another-window'},409);return
+                for key,(body,expected) in writes.items():
+                    db.execute('INSERT INTO documents(id,body,revision) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,revision=excluded.revision',(key,body,expected+1))
+            self.reply({'revisions':{key:rev+1 for key,(_,rev) in writes.items()}} if moving else {'revision':expected+1})
         except (ValueError,TypeError,KeyError,json.JSONDecodeError) as error:self.reply({'error':str(error) if self.path.startswith(('/local-api/tools/','/local-api/updates/','/local-api/shipments/','/local-api/orderlist/')) else 'Invalid local note'},400)
         except Exception:self.reply({'error':'Could not open this item. Check that the app or folder is available.' if self.path.startswith('/local-api/tools/') else 'Local save failed'},500)
 

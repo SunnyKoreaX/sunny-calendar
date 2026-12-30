@@ -23,11 +23,18 @@ async function loadBrowserDocuments() {
     r.onerror = () => reject(r.error);
   });
 }
-async function saveBrowserDocument(doc) {
+async function saveBrowserDocuments(...docs) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction('documents', 'readwrite');
-    tx.objectStore('documents').put(doc);
+    const store = tx.objectStore('documents');
+    try {
+      for (const doc of docs) store.put(doc);
+    } catch (error) {
+      tx.abort();
+      reject(error);
+      return;
+    }
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error || new Error('Save interrupted'));
@@ -47,10 +54,21 @@ export async function loadDocuments(){
   return records;
 }
 export async function saveDocument(doc){
-  if(!await fileBackend())return saveBrowserDocument(doc);
+  if(!await fileBackend())return saveBrowserDocuments(doc);
   const r=await fetch('/local-api/documents',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({doc,expectedRevision:revisions.get(doc.id)||0})});
   if(!r.ok)throw new Error(r.status===409?'This note was changed in another window. Export a backup before reopening.':'Could not save local data file');
   const v=await r.json();revisions.set(doc.id,v.revision);
+}
+export async function saveTaskMove(source,destination){
+  if(!await fileBackend())return saveBrowserDocuments(source,destination);
+  const move=[source,destination].map(doc=>({doc,expectedRevision:revisions.get(doc.id)||0}));
+  const response=await fetch('/local-api/documents',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({move})
+  });
+  if(response.status===409)throw Error('These dates changed in another window. Reopen the calendar before moving this task.');
+  if(!response.ok)throw Error('Could not save the move. Reopen the calendar to check both dates.');
+  const result=await response.json();
+  for(const {doc} of move)revisions.set(doc.id,result.revisions[doc.id]);
 }
 export const escapeHTML = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export function sanitizeHTML(value) {

@@ -1,4 +1,11 @@
 const Korean={
+  'Edit':'편집','Change date':'날짜 변경',
+  'Only this task will move. The repeat schedule stays the same.':'이 할 일만 이동합니다. 반복 일정은 그대로 유지됩니다.',
+  'Choose a different date.':'다른 날짜를 선택하세요.',
+  'This date is full. Choose another date.':'선택한 날짜에 빈자리가 없습니다. 다른 날짜를 선택하세요.',
+  'These dates changed in another window. Reopen the calendar before moving this task.':'다른 창에서 일정이 변경되었습니다. 캘린더를 다시 연 후 이동하세요.',
+  'Could not save the move. Reopen the calendar to check both dates.':'이동을 저장하지 못했습니다. 캘린더를 다시 열고 두 날짜를 확인하세요.',
+  'Finish saving your changes before moving this task.':'변경 사항을 저장한 후 할 일을 이동하세요.',
   'Check file':'파일 확인','Updated today':'오늘 갱신',
   'Focus':'집중 보기','Exit focus':'집중 보기 종료','More shortcuts':'바로가기 더보기',
   'No pinned notes':'고정한 메모가 없습니다','No notes this month':'이번 달 메모가 없습니다',

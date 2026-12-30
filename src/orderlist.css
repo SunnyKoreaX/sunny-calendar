@@ -36,8 +36,9 @@
 .orderlist-etd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;text-align:center;gap:2px}
 .orderlist-etd-days span{font-size:10px;color:#4b617b}
 .orderlist-etd-days button{min-height:25px;border-radius:5px;color:#17375b;font-size:11px}
-.orderlist-etd-days button[aria-pressed=true]{background:#163b68;color:white}
+.orderlist-etd-calendar .orderlist-etd-days button[aria-pressed=true]{background:#163b68;color:white}
 .orderlist-etd-days button:hover:not([aria-pressed=true]),.orderlist-etd-month button:hover{background:#e0edfc}
-.orderlist-etd-submit{display:flex;justify-content:flex-end;margin-top:8px}
+.orderlist-etd-submit{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:8px}
+.orderlist-etd-submit time{font-size:12px;font-weight:600;color:#163b68;font-variant-numeric:tabular-nums}
 .orderlist-etd-submit .primary-button{padding:5px 17px}
 .orderlist-etd-submit .primary-button:disabled{opacity:.48}

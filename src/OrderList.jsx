@@ -1,6 +1,6 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {useI18n} from './i18n';
-import './orderlist.css';
+import {ReminderDialog,DateChangeCalendar} from './ReminderDialog';
 
 const endpoint = '/local-api/orderlist';
 const emptyReminders = new Map();
@@ -91,16 +91,6 @@ export function OrderListBadge({orderList,onOpen,today}) {
   </div>;
 }
 
-function OrderListDialog({title,onClose,children}) {
-  const {t} = useI18n();
-  const dialog = useRef(null);
-  useEffect(() => { dialog.current.showModal(); }, []);
-  return <dialog className="orderlist-dialog" ref={dialog} aria-label={title} onCancel={e=>{e.preventDefault();onClose();}}>
-    <div className="orderlist-dialog-heading"><h2>{title}</h2><button type="button" className="icon-button" aria-label={t('Close')} onClick={onClose}>×</button></div>
-    {children}
-  </dialog>;
-}
-
 export function OrderListSettings({orderList,onClose}) {
   const {t,language} = useI18n();
   const {state,busy,action,openError} = orderList;
@@ -108,7 +98,7 @@ export function OrderListSettings({orderList,onClose}) {
     dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'
   }).format(new Date(state.lastSuccess));
   const invalidBalance = state.error?.match(/^Check the remaining quantity in column U, row (\d+)\.$/);
-  return <OrderListDialog title={t('OrderList')} onClose={onClose}>
+  return <ReminderDialog title={t('OrderList')} onClose={onClose}>
     <p>{t('Choose a saved Excel workbook. Sunny Calendar reads it without editing it.')}</p>
     <div className="orderlist-file-actions">
       <button type="button" className="outline-button" onClick={()=>action('choose')} disabled={busy}>{t('Choose OrderList')}</button>
@@ -128,7 +118,7 @@ export function OrderListSettings({orderList,onClose}) {
       {state.file&&<button type="button" className="primary-button" onClick={()=>action('refresh')} disabled={busy}>{t(busy?'Reading OrderList…':'Refresh now')}</button>}
       <button type="button" className="outline-button" onClick={onClose}>{t('Done')}</button>
     </div>
-  </OrderListDialog>;
+  </ReminderDialog>;
 }
 
 export function OrderListCards({reminders,onOpen,compact=false}) {
@@ -147,39 +137,6 @@ export function OrderListCards({reminders,onOpen,compact=false}) {
   </div>;
 }
 
-function ChangeEtdCalendar({date,busy,onSave}) {
-  const {t,language} = useI18n();
-  const [selected,setSelected] = useState(date);
-  const [month,setMonth] = useState(date.slice(0,7));
-  const locale = language==='ko' ? 'ko-KR' : 'en-US';
-  const [year,number] = month.split('-').map(Number);
-  const first = new Date(Date.UTC(year,number-1,1));
-  const monthName = new Intl.DateTimeFormat(locale,{month:'long',year:'numeric',timeZone:'UTC'});
-  const dayName = new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'});
-  const weekdays = language==='ko' ? ['일','월','화','수','목','금','토'] : ['Su','Mo','Tu','We','Th','Fr','Sa'];
-  const days = new Date(Date.UTC(year,number,0)).getUTCDate();
-  const turn = step => setMonth(new Date(Date.UTC(year,number-1+step,1)).toISOString().slice(0,7));
-  return <div className="orderlist-etd-calendar" aria-label={t('Choose new ETD')}>
-    <div className="orderlist-etd-month">
-      <button type="button" aria-label={t('Previous month')} onClick={()=>turn(-1)} disabled={month==='2000-01'}>‹</button>
-      <strong aria-live="polite">{monthName.format(first)}</strong>
-      <button type="button" aria-label={t('Next month')} onClick={()=>turn(1)} disabled={month==='2199-12'}>›</button>
-    </div>
-    <div className="orderlist-etd-days">
-      {weekdays.map(day=><span key={day} aria-hidden="true">{day}</span>)}
-      {Array.from({length:first.getUTCDay()},(_,index)=><span key={'blank'+index} aria-hidden="true"/>)}
-      {Array.from({length:days},(_,index)=>{
-        const day = new Date(Date.UTC(year,number-1,index+1));
-        const key = day.toISOString().slice(0,10);
-        return <button type="button" key={key} aria-label={dayName.format(day)}
-          aria-pressed={selected===key} onClick={()=>setSelected(key)}>{index+1}</button>;
-      })}
-    </div>
-    <div className="orderlist-etd-submit"><button type="button" className="primary-button" disabled={busy||selected===date}
-      onClick={()=>onSave(selected)}>{t('Enter')}</button></div>
-  </div>;
-}
-
 export function OrderListDetails({selection,orderList,onClose,onMoved}) {
   const {t} = useI18n();
   const {byDate,busy,action,detailError,clearDetailError} = orderList;
@@ -192,7 +149,7 @@ export function OrderListDetails({selection,orderList,onClose,onMoved}) {
       onMoved(newDate);
     }
   }
-  return <OrderListDialog title={t('Shipping reminders')} onClose={close}>
+  return <ReminderDialog title={t('Shipping reminders')} onClose={close}>
     <p>{t('Update ETDs and remaining quantities in Excel, then refresh the OrderList.')}</p>
     {detailError&&<p role="alert" className="orderlist-error">{t(detailError)}</p>}
     {!reminders.length&&<p>{t('This shipping reminder is no longer on the calendar.')}</p>}
@@ -214,7 +171,7 @@ export function OrderListDetails({selection,orderList,onClose,onMoved}) {
           {t('Change ETD')}
         </label>
       </div>
-      {editing===row.id&&<ChangeEtdCalendar date={row.date} busy={busy} onSave={newDate=>saveNewDate(row,newDate)}/>}
+      {editing===row.id&&<DateChangeCalendar label={t('Choose new ETD')} date={row.date} busy={busy} onChoose={clearDetailError} onSave={newDate=>saveNewDate(row,newDate)}/>}
     </li>)}</ul>
-  </OrderListDialog>;
+  </ReminderDialog>;
 }

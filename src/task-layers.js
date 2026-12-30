@@ -1,4 +1,4 @@
-import {taskTextColor} from './task-colors';
+import {savedTaskColor,taskTextColor} from './task-colors';
 import {sanitizeHTML,plainText,taskHTML} from './local-store';
 const cache=new Map();
 export const MAX_TASKS=20;
@@ -33,3 +33,29 @@ export function layerDocument(owner,index){
 export const isTaskComplete=(owner,index)=>owner.completedLayers?.[index]===true;
 
 export const isTeamTask=(owner,index)=>owner.teamLayers?.[index]===true;
+
+// Treat each task and its per-task flags as one entry when changing dates.
+export function moveTask(source,index,destination){
+  function entries(day){
+    return taskLayers(day).map((html,i)=>({
+      html,completed:isTaskComplete(day,i),team:isTeamTask(day,i),
+      color:savedTaskColor(day,i),repeat:day.repeatLayers?.[i]||null
+    }));
+  }
+  const from=entries(source),to=entries(destination);
+  if(source.id===destination.id||!from[index])throw Error('Choose a different date.');
+  if(to.length>=MAX_TASKS)throw Error('This date is full. Choose another date.');
+  const [task]=from.splice(index,1);
+  // Remember the original occurrence so the series cannot recreate it.
+  // The moved task is independent of later schedule changes.
+  if(task.repeat)source={...source,repeatSeen:[...new Set([...(source.repeatSeen||[]),task.repeat])]};
+  to.push({...task,repeat:null});
+  const updatedAt=new Date().toISOString();
+  function rebuild(day,tasks){
+    const layers=tasks.map(t=>t.html);
+    return {...day,updatedAt,layers,html:layers.join('<br><br>'),
+      completedLayers:tasks.map(t=>t.completed),teamLayers:tasks.map(t=>t.team),
+      taskColors:tasks.map(t=>t.color),repeatLayers:tasks.map(t=>t.repeat)};
+  }
+  return [rebuild(source,from),rebuild(destination,to)];
+}
